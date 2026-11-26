@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Institutional Vision Chart Signal Bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8edf1;--surface:#f6f8fa;--ink:#13212c;--mute:#52636f;--line:#c4cfd7;--bull:#0c8573;--bear:#c0392b;--gold:#9a7416;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a22;--surface:#17252f;--ink:#e6edf2;--mute:#9bb0bd;--line:#2a3d4a;--bull:#2fc5ad;--bear:#ef6a5a;--gold:#e0b64a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a22;--surface:#17252f;--ink:#e6edf2;--mute:#9bb0bd;--line:#2a3d4a;--bull:#2fc5ad;--bear:#ef6a5a;--gold:#e0b64a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;letter-spacing:-.02em;max-width:14em}
+h2{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;margin-bottom:12px}
+h3{font-size:1.15rem;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:60ch}.mute{color:var(--mute)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+header.hero{padding:56px 0 32px}
+.cta{display:inline-block;margin:8px 10px 0 0;padding:12px 20px;border-radius:6px;font-weight:500;text-decoration:none;background:var(--ink);color:var(--bg)}
+.cta.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.cta:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chart{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.chart svg{display:block;min-width:620px;width:100%;height:auto}
+.chart text{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--mute)}
+.chart .tag{font-weight:500}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.layers{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:20px}
+.layers div{border-left:3px solid var(--gold);padding-left:14px}
+.sample{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+pre{margin:0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow-x:auto;font:500 13px/1.7 "IBM Plex Mono",monospace;color:var(--ink)}
+.buy{color:var(--bull)}.sl{color:var(--bear)}
+ol{padding-left:20px;margin:12px 0 0;max-width:60ch}li{margin-bottom:8px}
+code{font-family:"IBM Plex Mono",monospace;background:var(--surface);padding:1px 6px;border-radius:4px;border:1px solid var(--line)}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:.875rem;color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){.line{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s ease-out .2s forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>Send a chart. Get exact Entry, SL and TP.</h1>
+<p class="mute" style="margin-top:16px">Institutional Vision reads the price numbers on your chart’s right-hand axis and replies on Telegram with BUY, SELL or NO TRADE. Roman Urdu, standard trading terms.</p>
+<a class="cta" href="https://t.me/BotFather">Create your bot token</a>
+<a class="cta alt" href="#deploy">Deploy on Render</a>
+
+<div class="chart" role="img" aria-label="Sample chart with a sweep of lows, a bullish move, and labelled entry, stop loss and take profit levels on a price axis">
+<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg">
+<g stroke="var(--line)" stroke-width="1"><line x1="0" y1="40" x2="650" y2="40"/><line x1="0" y1="110" x2="650" y2="110"/><line x1="0" y1="180" x2="650" y2="180"/><line x1="0" y1="250" x2="650" y2="250"/><line x1="0" y1="320" x2="650" y2="320"/><line x1="650" y1="0" x2="650" y2="340"/></g>
+<g><text x="658" y="44">3845.00</text><text x="658" y="114">3840.00</text><text x="658" y="184">3835.00</text><text x="658" y="254">3830.00</text><text x="658" y="324">3825.00</text></g>
+<rect x="150" y="210" width="260" height="40" fill="var(--bull)" opacity=".14"/>
+<text x="158" y="228" class="tag" style="fill:var(--bull)">Order Block</text>
+<path class="line" d="M20 150 L70 175 L110 160 L160 215 L190 232 L215 205 L250 225 L290 190 L330 205 L380 150 L430 165 L490 100 L540 118 L600 62" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="190" cy="232" r="5" fill="none" stroke="var(--gold)" stroke-width="2"/>
+<text x="198" y="262" class="tag" style="fill:var(--gold)">liquidity sweep</text>
+<line x1="150" y1="222" x2="650" y2="222" stroke="var(--bull)" stroke-dasharray="5 4"/><text x="560" y="216" class="tag" style="fill:var(--bull)">ENTRY</text>
+<line x1="150" y1="282" x2="650" y2="282" stroke="var(--bear)" stroke-dasharray="5 4"/><text x="570" y="276" class="tag" style="fill:var(--bear)">SL</text>
+<line x1="150" y1="110" x2="650" y2="110" stroke="var(--bull)"/><text x="570" y="104" class="tag" style="fill:var(--bull)">TP1</text>
+<line x1="150" y1="40" x2="650" y2="40" stroke="var(--bull)"/><text x="570" y="34" class="tag" style="fill:var(--bull)">TP2</text>
+</svg>
+</div>
+</header>
+
+<section>
+<h2>How it thinks</h2>
+<div class="layers">
+<div><h3>Reads the axis</h3><p class="mute">Every level comes from numbers printed on your price scale. Nothing is made up outside the visible range.</p></div>
+<div><h3>Maps the structure</h3><p class="mute">Trend, BOS, CHoCH, order blocks, fair value gaps, liquidity sweeps and support and resistance zones.</p></div>
+<div><h3>Scores before it speaks</h3><p class="mute">Five factors, 100 points. Below 75 it says NO TRADE and tells you which price to wait for.</p></div>
+</div>
+</section>
+
+<section>
+<h2>What the reply looks like</h2>
+<div class="sample">
+<pre>📊 PAIR &amp; TIMEFRAME
+XAUUSD | M15 | 3836.40
+
+📈 MARKET STRUCTURE
+Trend: Uptrend (HH/HL)
+3829.50 par sweep, phir bullish CHoCH
+
+🎯 CONFLUENCE SCORE
+82/100
+
+⚡ SIGNAL
+<span class="buy">BUY</span>
+
+📍 ENTRY ZONE
+3834.00 - 3835.50
+
+🛑 STOP LOSS (SL)
+<span class="sl">3828.80</span>
+
+✅ TP1  3840.00
+✅ TP2  3845.00</pre>
+<div>
+<h3>No trade is an answer too</h3>
+<p class="mute">When the setup is weak, the bot names the exact level to wait for instead of forcing an entry.</p>
+<pre>⚡ SIGNAL
+NO TRADE
+
+📍 ENTRY ZONE
+3850.00 ke upar close ka
+intezar karein</pre>
+</div>
+</div>
+</section>
+
+<section id="deploy">
+<h2>Set it up</h2>
+<ol>
+<li>In Telegram, open <strong>@BotFather</strong>, send <code>/newbot</code> and copy the token.</li>
+<li>Open Google AI Studio, choose <strong>Create API key</strong>, and copy it.</li>
+<li>Push <code>bot.py</code> and <code>requirements.txt</code> to GitHub.</li>
+<li>On Render, create a <strong>Background Worker</strong>. Build: <code>pip install -r requirements.txt</code>. Start: <code>python bot.py</code>.</li>
+<li>Add <code>TELEGRAM_TOKEN</code> and <code>GEMINI_API_KEY</code> as environment variables, then deploy.</li>
+</ol>
+</section>
+
+<footer>Educational chart analysis, not financial advice. Trade only what you can afford to lose.</footer>
+</div>
+</body>
+</html>
